@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TypeBlast — Pro</title>
+  <link rel="stylesheet" href="./game.css" />
+</head>
+<body>
+  <!-- LEFT: STATISTICS -->
+  <aside class="left-panel">
+    <h2>📊 Statistikalar</h2>
+    <div class="stat"><label>Ball:</label><span id="ui-score">0</span></div>
+    <div class="stat"><label>Rekord:</label><span id="ui-highscore">0</span></div>
+    <div class="stat"><label>Daraja:</label><span id="ui-level">1</span></div>
+    <div class="stat"><label>WPM:</label><span id="ui-wpm">0</span></div>
+    <div class="stat"><label>Aniqlik:</label><span id="ui-acc">100%</span></div>
+
+    <hr/>
+    <h3>Profil</h3>
+    <div id="avatarList" class="avatar-list">
+      <!-- avatars injected by JS -->
+    </div>
+    <small class="muted">Avatarni tanlang — o‘yinda ko‘rinadi.</small>
+  </aside>
+
+  <!-- CENTER: GAME -->
+  <main class="center-area">
+    <!-- top HUD -->
+    <header class="hud">
+      <div class="hud-left">Lives: <span id="ui-lives">5</span></div>
+      <div class="hud-center">TypeBlast — Pro</div>
+      <div class="hud-right">Score: <span id="ui-score-top">0</span></div>
+    </header>
+
+    <div class="canvas-wrap">
+      <canvas id="gameCanvas"></canvas>
+      <!-- typed indicator for mobile -->
+      <div id="typedDisplay" class="typed-display">Yozilmoqda: <span id="typedTxt"></span></div>
+    </div>
+
+    <div class="controls">
+      <input id="hiddenInput" class="hidden-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+      <div class="control-buttons">
+        <button id="btn-start" class="big">Start</button>
+        <button id="btn-pause">Pause</button>
+        <button id="btn-reset">Reset</button>
+      </div>
+      <div class="small-muted">Mobil uchun — ekranga teging va klaviaturani oching.</div>
+    </div>
+  </main>
+
+  <!-- RIGHT: SETTINGS (40% width) -->
+  <aside class="right-panel">
+    <h3>⚙ Sozlamalar</h3>
+
+    <div class="group">
+      <label>So'zlar tezligi (tushish bazasi)</label>
+      <input id="speedControl" type="range" min="1" max="20" value="6">
+      <div class="small-muted">Real-time: siljiy boshlaydi</div>
+    </div>
+
+    <div class="group">
+      <label>Fon rangi</label>
+      <input id="bgColor" type="color" value="#06070a">
+    </div>
+
+    <div class="group">
+      <label>So'z matn rangi</label>
+      <input id="textColor" type="color" value="#00eaff">
+    </div>
+
+    <div class="group">
+      <label>Dushman / lazer rangi</label>
+      <input id="accentColor" type="color" value="#ff4d4d">
+    </div>
+
+    <div class="group">
+      <label>Qiyinchilik</label>
+      <select id="difficulty">
+        <option value="easy">Easy</option>
+        <option value="normal" selected>Normal</option>
+        <option value="hard">Hard</option>
+      </select>
+    </div>
+
+    <div class="group">
+      <label>Ovozlar</label>
+      <input id="soundToggle" type="checkbox" checked> <span class="small-muted">Beep & Explosion</span>
+    </div>
+
+    <hr/>
+    <div class="group">
+      <h4>Leaderboards (Mahalliy)</h4>
+      <ol id="leaderboard" class="leaderboard"></ol>
+      <button id="clearLeaderboard" class="small">Tozalash</button>
+    </div>
+
+    <div class="group">
+      <small class="muted">Sozlamalar real-time ishlaydi. O'ynashni boshlash uchun "Start" tugmasini bosing.</small>
+    </div>
+  </aside>
+
+  <!-- OVERLAYS -->
+  <div id="overlay" class="overlay hidden"></div>
+
+  <div id="startModal" class="modal">
+    <h2>TypeBlast — Boshlash</h2>
+    <p class="muted">Klaviaturangizni tayyorlang. Maqsad: tushayotgan so'zlarni to'liq yozish.</p>
+    <div class="modal-actions">
+      <button id="startNow" class="primary">Start</button>
+      <button id="closeStart" class="secondary">Bekor</button>
+    </div>
+  </div>
+
+  <div id="gameOverModal" class="modal hidden">
+    <h2>Game Over</h2>
+    <p id="gameOverText"></p>
+    <div class="modal-actions">
+      <button id="playAgain" class="primary">Yana o'ynash</button>
+      <button id="goHome" class="secondary">Tugatish</button>
+    </div>
+  </div>
+
+  <script src="./game.js" defer></script>
+</body>
+</html>
